@@ -1,0 +1,3 @@
+# Redirects from old enexepl.com addresses to the new pages (Cloudflare Pages format).
+# One rule per line:   /old-path   /new-path/   301
+# To be confirmed: the list of old URLs that still get visits or links.

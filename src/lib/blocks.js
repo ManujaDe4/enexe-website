@@ -31,9 +31,16 @@ function faqList() {
     `<div class="qa${i ? '' : ' open'}"><button class="q" aria-expanded="${i ? 'false' : 'true'}">${esc(x.q)}<i>+</i></button><div class="a"><div>${x.a}</div></div></div>`).join('') + '</div>';
 }
 
+// Spam check on the forms. The site key is public; set PUBLIC_TURNSTILE_SITE_KEY
+// in the Cloudflare build settings. Without it (local work) the widget is left out.
+const SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const turnstile = () => SITE_KEY
+  ? `<div class="cf-turnstile" data-sitekey="${esc(SITE_KEY)}" data-theme="light" data-size="flexible"></div><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>`
+  : '';
+
 const hubData = () => `<script type="application/json" id="hubdata">${JSON.stringify(coverage.hubs).replace(/</g, '\\u003c')}</script>`;
 
-const BLOCKS = { 'client-tabs': clientTabs, 'client-marquee': clientMarquee, faq: faqList, hubdata: hubData };
+const BLOCKS = { 'client-tabs': clientTabs, 'client-marquee': clientMarquee, faq: faqList, hubdata: hubData, turnstile };
 
 export function render(html) {
   return html.replace(/<!--block:([\w-]+)-->/g, (m, k) => (BLOCKS[k] ? BLOCKS[k]() : m));

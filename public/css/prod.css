@@ -2,3 +2,5 @@
 .skip{position:absolute;left:12px;top:-60px;z-index:100;background:#1F2155;color:#fff;padding:10px 16px;border-radius:8px;transition:top .2s}
 .skip:focus{top:12px}
 .hx[disabled]{opacity:.6;pointer-events:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cf-turnstile{margin:18px 0 4px;min-height:65px}

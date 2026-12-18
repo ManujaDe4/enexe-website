@@ -79,11 +79,17 @@ function wire(fid, wid, rules, again, endpoint, onok) {
     const btn = $('button[type=submit],.hx', f); btn?.setAttribute('disabled', '');
     try {
       const res = await fetch(endpoint, { method: 'POST', body: new FormData(f) });
-      if (!res.ok) throw new Error(res.status);
-      onok && onok(await res.json().catch(() => ({})));
+      const d = await res.json().catch(() => ({}));
+      if (res.status === 422 && d.errors) {
+        // the server found a problem the browser check missed: show it on the field
+        Object.entries(d.errors).forEach(([name, msg]) => { const el = f.elements[name]; if (!el) return; el.classList.add('bad'); el.setAttribute('aria-invalid', 'true'); const er = el.nextElementSibling; if (er) er.textContent = msg; });
+        $('.bad', f)?.focus(); return;
+      }
+      if (!res.ok) throw new Error(d.error || res.status);
+      onok && onok(d);
       w.classList.add('sent'); f.reset();
     } catch { alert('Sorry, your message could not be sent. Please email info@enexepl.com or call +94 11 548 4648.'); }
-    finally { btn?.removeAttribute('disabled'); }
+    finally { btn?.removeAttribute('disabled'); window.turnstile?.reset($('.cf-turnstile', f) || undefined); }
   });
   document.getElementById(again)?.addEventListener('click', () => w.classList.remove('sent'));
 }
