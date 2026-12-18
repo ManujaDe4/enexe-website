@@ -1,0 +1,37 @@
+/* ===== v13: Meter-style typography on the Enexe look (colours unchanged) ===== */
+body{font-family:Inter,system-ui,Arial,sans-serif;font-size:16px;line-height:1.6}
+h1,h2,h3,.li b,.q,.kpis b,.strip>div b,.stat b,.tl b,.feat strong,.tm i,.gh,.tph h3,.office b,.vm h3{font-family:'DM Sans',Inter,sans-serif}
+h1{font-weight:400;letter-spacing:-.025em;line-height:1.04}
+h2{font-weight:400;letter-spacing:-.025em;font-size:clamp(30px,3.4vw,46px)}
+h3{font-weight:500;letter-spacing:-.015em}
+.li b,.q{font-weight:400;letter-spacing:-.015em}
+.kpis b,.strip>div b,.stat b,.tl b{font-weight:300;letter-spacing:-.02em}
+.gh{font-weight:300;letter-spacing:-.03em}
+.hero h1{font-weight:400}
+p{line-height:1.6}
+/* monospace labels */
+.eyb,.pc .pn,.tm .pn,.crumb,.lgh p,.foot h4,.ghero .gtag,.gnote,.mdet .eyb{font-family:'Roboto Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.eyb,.pc .pn,.tm .pn,.lgh p,.foot h4{font-size:12px}
+.crumb{font-size:12px}
+.ghero .gtag{font-size:12px;letter-spacing:.08em}
+.ghero .gtag span{letter-spacing:.06em}
+.gnote{font-size:12px;letter-spacing:.06em}
+.secno{font-family:'Roboto Mono',ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.06em;top:48px;color:#9CB4C4}
+.secno::before{content:"/ "}
+.imgbg .secno{color:rgba(143,208,228,.55)}
+/* UI controls stay in Inter, slightly tighter */
+.menu>li>a,.portal,.mfilt button,.tabbar button,.hx,.chips span,label,input,textarea,select{font-family:Inter,system-ui,sans-serif}
+.menu>li>a{font-size:14.5px}
+.hx{font-size:16px}
+.drop b,.di b{font-family:'DM Sans',Inter,sans-serif;font-weight:500;letter-spacing:-.01em;font-size:15.5px}
+.tag{font-family:'DM Sans',Inter,sans-serif;font-weight:400;letter-spacing:-.01em}
+.vendors div,.chips.logo span{font-family:'DM Sans',Inter,sans-serif;font-weight:500}
+@media(max-width:760px){.secno{top:24px;font-size:11px}.q{font-size:18px}}
+.gh{max-width:none}
+.gh em{display:block}
+@media(max-width:760px){.gh .dbr{display:none}}
+/* v14: larger hero headline, no badge */
+.gh{font-size:clamp(40px,min(5.8vw,9vh),96px);line-height:1.02}
+.gin{padding-top:calc(85px + clamp(28px,6vh,80px))}
+@media(max-width:760px){.gh{font-size:clamp(36px,10.5vw,46px)}.gin{padding-top:calc(75px + 36px)}}
+@media(min-width:761px){.ghero~.wrap .strip{justify-content:space-between;padding-bottom:28px}.ghero~.wrap .strip>div:last-child{margin-right:0;padding-right:0}}

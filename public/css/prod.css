@@ -1,0 +1,4 @@
+/* Production-only styles. Not overwritten by tools/import_prototype.py */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:#1F2155;color:#fff;padding:10px 16px;border-radius:8px;transition:top .2s}
+.skip:focus{top:12px}
+.hx[disabled]{opacity:.6;pointer-events:none}
