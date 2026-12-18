@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import pages from '../data/pages.json';
+import { render } from '../lib/blocks.js';
 const parts = import.meta.glob('../partials/*.html', { query: '?raw', import: 'default', eager: true });
 export function getStaticPaths() {
   return pages.map((p) => ({ params: { slug: p.path === '/' ? undefined : p.path.replace(/^\/|\/$/g, '') }, props: { p } }));
 }
 const { p } = Astro.props;
-const body = parts[`../partials/${p.key}.html`];
+const body = render(parts[`../partials/${p.key}.html`]);
 ---
 <Base page={p.key} title={p.title} description={p.description}><Fragment set:html={body} /></Base>

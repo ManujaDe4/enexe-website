@@ -1,0 +1,29 @@
+{
+  "_help": "Home page FAQ. \"a\" is HTML, so keep the <p> tags. The first question opens by default.",
+  "items": [
+    {
+      "q": "What does Enexe do?",
+      "a": "<p>Enexe (Pvt) Ltd is a Sri Lankan IT services company established in 2001. We provide IT infrastructure management, infrastructure migrations, IT staffing and IT equipment rental for telecoms, banks, enterprises and government agencies.</p>"
+    },
+    {
+      "q": "What hardware manufacturers does Enexe support for third-party maintenance?",
+      "a": "<p>As the exclusive Sri Lanka and Maldives partner of MVSS Australia, ENEXE (Pvt) Ltd provides comprehensive post-warranty and EOSL hardware support across 11+ global platforms including IBM, Dell Technologies, HPE, Cisco Systems, Aruba, Hitachi Data Systems, Oracle, Ruckus Networks, Huawei, Brocade, and Juniper Networks.</p>"
+    },
+    {
+      "q": "What Service Level Agreements (SLAs) are available for data centers?",
+      "a": "<p>We offer customized SLAs designed for enterprise environments, including 24/7 2-Hour Mission Critical Emergency Response, 24/7 4-Hour Onsite Field Response with genuine pre-tested spare parts, and 8x5 Next Business Day support nationwide.</p>"
+    },
+    {
+      "q": "How does Enexe achieve zero downtime during infrastructure and cloud migrations?",
+      "a": "<p>Our migration approach focuses on zero customer downtime through dual-path workload replication, continuous data monitoring, virtualization staging (VMware, OpenShift, Nutanix, Proxmox), and instant rollback procedures.</p>"
+    },
+    {
+      "q": "How much can enterprises save with third-party hardware maintenance?",
+      "a": "<p>Enterprises typically save up to 70% on annual post-warranty and End-of-Service-Life (EOSL) hardware maintenance costs compared to OEM manufacturer support.</p>"
+    },
+    {
+      "q": "Can you keep supporting equipment after the manufacturer stops?",
+      "a": "<p>Yes. We notify clients of OEM End-of-Service and End-of-Life dates for upgrade planning, and our tailored maintenance lets you keep using hardware beyond those dates.</p>"
+    }
+  ]
+}

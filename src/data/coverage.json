@@ -1,0 +1,75 @@
+{
+  "_help": "Service hubs on the coverage map. id must match a region in the map. n = name, r = role, t = description, d = districts covered, sc = number of service centres.",
+  "hubs": [
+    {
+      "id": "colombo",
+      "n": "Colombo",
+      "r": "Head Office & National Staging Depot",
+      "t": "24/7 immediate dispatch. National staging facility, the largest 3rd-party spares inventory and a Tier-3 escalation lab. 80+ certified engineers covering the Western Province and national command.",
+      "d": [
+        "Colombo",
+        "Gampaha",
+        "Kalutara"
+      ],
+      "sc": 4
+    },
+    {
+      "id": "kandy",
+      "n": "Kandy",
+      "r": "Central Regional Hub & Spares",
+      "t": "Regional hub with stocked spares for the Central Province and hill country.",
+      "d": [
+        "Kandy",
+        "Kegalle",
+        "Kurunegala",
+        "Matale",
+        "Nuwara Eliya"
+      ],
+      "sc": 1
+    },
+    {
+      "id": "anuradhapura",
+      "n": "Anuradhapura",
+      "r": "North-Central Service Facility",
+      "t": "Regional facility for the North Central Province and northern routes.",
+      "d": [
+        "Anuradhapura",
+        "Jaffna",
+        "Kilinochchi",
+        "Mannar",
+        "Mullaitivu",
+        "Polonnaruwa",
+        "Puttalam",
+        "Trincomalee",
+        "Vavuniya"
+      ],
+      "sc": 10
+    },
+    {
+      "id": "badulla",
+      "n": "Badulla",
+      "r": "Uva Regional Service Facility",
+      "t": "Regional facility for Uva and the eastern hill country.",
+      "d": [
+        "Ampara",
+        "Badulla",
+        "Batticaloa",
+        "Moneragala"
+      ],
+      "sc": 4
+    },
+    {
+      "id": "matara",
+      "n": "Matara",
+      "r": "Southern Regional Support Center",
+      "t": "Regional support centre for the southern coastal belt.",
+      "d": [
+        "Galle",
+        "Hambantota",
+        "Matara",
+        "Ratnapura"
+      ],
+      "sc": 2
+    }
+  ]
+}

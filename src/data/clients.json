@@ -1,0 +1,212 @@
+{
+  "_help": "Client logos. Logo files live in public/img/cl/<logo>.png (transparent PNG, at least 90px tall). Each group is one tab on /about/clients/. home_rows lists the logos that scroll on the home page, one list per row.",
+  "home_title": "Trusted by Sri Lanka's leading banks, telecoms, government and enterprises",
+  "home_rows": [
+    [
+      "cbsl",
+      "hsbc",
+      "sc",
+      "ndb",
+      "rdb",
+      "nsb",
+      "amana",
+      "hdfc",
+      "slt",
+      "dialog",
+      "mobitel",
+      "dmt",
+      "srilankan",
+      "slaf",
+      "drp",
+      "cea"
+    ],
+    [
+      "univotec",
+      "boc",
+      "hnb",
+      "seylan",
+      "dfcc",
+      "lion",
+      "slic",
+      "fairfirst",
+      "hemas",
+      "aia",
+      "cbl",
+      "scicom",
+      "teejay",
+      "unitedmotors",
+      "aat",
+      "aba"
+    ]
+  ],
+  "groups": [
+    {
+      "id": "bank",
+      "tab": "Banking & finance",
+      "heading": "Central Bank & premier financial institutions",
+      "intro": "Mission-critical core banking hardware AMC, end-device management and branch logistics.",
+      "clients": [
+        {
+          "logo": "cbsl",
+          "name": "Central Bank of Sri Lanka"
+        },
+        {
+          "logo": "hsbc",
+          "name": "HSBC"
+        },
+        {
+          "logo": "sc",
+          "name": "Standard Chartered"
+        },
+        {
+          "logo": "ndb",
+          "name": "NDB Bank"
+        },
+        {
+          "logo": "rdb",
+          "name": "Regional Development Bank (RDB)"
+        },
+        {
+          "logo": "nsb",
+          "name": "National Savings Bank (NSB)"
+        },
+        {
+          "logo": "amana",
+          "name": "Amāna Bank"
+        },
+        {
+          "logo": "hdfc",
+          "name": "HDFC Bank"
+        }
+      ]
+    },
+    {
+      "id": "tel",
+      "tab": "Telecommunications",
+      "heading": "National telecommunications & tech providers",
+      "intro": "High-availability infrastructure for Sri Lanka's major telecom operators.",
+      "clients": [
+        {
+          "logo": "slt",
+          "name": "Sri Lanka Telecom (SLT)"
+        },
+        {
+          "logo": "dialog",
+          "name": "Dialog Axiata PLC"
+        },
+        {
+          "logo": "mobitel",
+          "name": "Mobitel (Pvt) Ltd"
+        }
+      ]
+    },
+    {
+      "id": "gov",
+      "tab": "Government & defence",
+      "heading": "Government ministries, defence & statutory authorities",
+      "intro": "Nationwide infrastructure support for national registries, defence and aviation.",
+      "clients": [
+        {
+          "logo": "dmt",
+          "name": "Department of Motor Traffic (DMT)"
+        },
+        {
+          "logo": "srilankan",
+          "name": "SriLankan Airlines"
+        },
+        {
+          "logo": "slaf",
+          "name": "Sri Lanka Air Force"
+        },
+        {
+          "logo": "drp",
+          "name": "Department for Registration of Persons (DRP)"
+        },
+        {
+          "logo": "cea",
+          "name": "Central Environmental Authority (CEA)"
+        },
+        {
+          "logo": "univotec",
+          "name": "UNIVOTEC"
+        }
+      ]
+    },
+    {
+      "id": "noc",
+      "tab": "24/7 managed services",
+      "heading": "24/7 managed services & NOC clients",
+      "intro": "Continuous system monitoring, hardware life extension and proactive engineering.",
+      "clients": [
+        {
+          "logo": "boc",
+          "name": "Bank of Ceylon (BOC)"
+        },
+        {
+          "logo": "hnb",
+          "name": "Hatton National Bank (HNB)"
+        },
+        {
+          "logo": "seylan",
+          "name": "Seylan Bank PLC"
+        },
+        {
+          "logo": "dfcc",
+          "name": "DFCC Bank"
+        },
+        {
+          "logo": "lion",
+          "name": "Lion Brewery Ceylon"
+        },
+        {
+          "logo": "slic",
+          "name": "Sri Lanka Insurance"
+        },
+        {
+          "logo": "fairfirst",
+          "name": "Fairfirst Insurance"
+        },
+        {
+          "logo": "hemas",
+          "name": "Hemas Hospitals"
+        }
+      ]
+    },
+    {
+      "id": "corp",
+      "tab": "Corporate & healthcare",
+      "heading": "Corporate conglomerates, insurers & healthcare",
+      "intro": "End-to-end enterprise systems, industrial IT infrastructure and data centre AMC.",
+      "clients": [
+        {
+          "logo": "aia",
+          "name": "AIA Insurance"
+        },
+        {
+          "logo": "cbl",
+          "name": "Ceylon Biscuits Limited (CBL / Munchee)"
+        },
+        {
+          "logo": "scicom",
+          "name": "Scicom (MSC) Berhad"
+        },
+        {
+          "logo": "teejay",
+          "name": "Teejay Lanka PLC"
+        },
+        {
+          "logo": "unitedmotors",
+          "name": "United Motors Lanka PLC"
+        },
+        {
+          "logo": "aat",
+          "name": "AAT Sri Lanka"
+        },
+        {
+          "logo": "aba",
+          "name": "ABA Group"
+        }
+      ]
+    }
+  ]
+}

@@ -22,12 +22,25 @@ Node 20 or newer.
 | `src/layouts/Base.astro` | Page shell: head tags, SEO, header, footer, search |
 | `src/pages/[...slug].astro` | Builds one page per entry in `src/data/pages.json` |
 | `src/partials/*.html` | The body of each page |
-| `src/data/pages.json` | Page list: URL, title, meta description, search text |
+| `src/data/pages.json` | Page list: URL, browser title, meta description |
+| `src/data/clients.json` | Client groups, tabs and logos, and the home page logo rows |
+| `src/data/faq.json` | Home page questions and answers |
+| `src/data/coverage.json` | Service hubs shown on the coverage map |
+| `src/lib/blocks.js` | Turns the data files into page HTML |
 | `src/pages/privacy.astro`, `terms.astro` | Placeholders until Enexe supplies the text |
 | `public/css/` | Styles. `prod.css` holds production-only rules |
 | `public/js/site.js` | All site behaviour |
 | `public/img/` | Images, client logos (`img/cl/`) and the logo |
-| `tools/import_prototype.py` | One-time importer from the approved prototype |
+
+## Updating content
+
+- **Text on a page:** edit that page's file in `src/partials/`.
+- **Page title or search description:** edit `src/data/pages.json`.
+- **Clients:** add the logo to `public/img/cl/` as a transparent PNG, then add it to a group in `src/data/clients.json` (and to `home_rows` to show it on the home page).
+- **FAQ:** edit `src/data/faq.json`.
+- **Service hubs:** edit `src/data/coverage.json`.
+
+A partial shows where a data block goes with a marker such as `<!--block:faq-->`. The search index is rebuilt from the page text on every build.
 
 ## Site map
 
@@ -50,7 +63,7 @@ Node 20 or newer.
 
 ## Still to do before launch
 
-- Move the remaining content into editable data files, then apply the CTO's content update.
+- Apply the CTO's content update (see the content checklist in the launch plan).
 - Form backend for `/api/contact` and `/api/support` (Cloudflare Pages Function with Turnstile).
 - Security headers (`public/_headers`), redirects from old URLs (`public/_redirects`), social share image (`public/img/og-image.png`).
 - Privacy policy and terms text from Enexe.
