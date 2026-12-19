@@ -1,8 +1,25 @@
 <script>
-  // Loads the 3D globe only on pages that have the hero globe, after the page has rendered.
+  // Loads the rotating globe only on pages that have it, after the page has rendered.
+  // 3D (three.js) when the browser has WebGL, otherwise a lighter 2D version.
+  // Visitors who ask for less motion get a slower turn. ?globe=2d forces the 2D version (for testing).
   const wrap = document.querySelector<HTMLElement>('[data-globe]');
   if (wrap) {
-    const go = () => import('../scripts/globe3d.js').then((m) => m.start(wrap)).catch(() => {});
-    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 300);
+    const speed = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.02 : 0.05; // radians per second
+    const hasWebGL = () => {
+      try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
+    };
+    const flat = () => import('../scripts/globe2d.js').then((m) => m.start(wrap, speed));
+    const go = async () => {
+      try {
+        if (new URLSearchParams(location.search).get('globe') !== '2d' && hasWebGL()) {
+          const m = await import('../scripts/globe3d.js');
+          if (await m.start(wrap, speed)) return;
+        }
+        await flat();
+      } catch {
+        try { await flat(); } catch { /* the still image stays */ }
+      }
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1200 }); else setTimeout(go, 300);
   }
 </script>

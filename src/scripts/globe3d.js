@@ -10,19 +10,15 @@ const FRAME = 760 / 1000;            // frame height in sphere radii
 const TOP = 1.04;                    // frame top, in sphere radii above the centre
 const TILT = (-26 * Math.PI) / 180;  // latitude that faces the viewer
 const START_LNG = 80;                // longitude that faces the viewer at load (South Asia)
-const SPEED = 0.05;                  // radians per second, about one turn every two minutes
 const DOT_RADIUS = 0.0052;           // in sphere radii; matches H3 resolution 3 spacing
 
-export async function start(wrap) {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+export async function start(wrap, speed) {
   // check for WebGL first, so browsers without it simply keep the poster image
-  const probe = document.createElement('canvas');
-  if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) return;
   let renderer;
   try {
-    renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+    renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power', failIfMajorPerformanceCaveat: false });
   } catch {
-    return; // no WebGL: the poster image stays
+    return false; // caller falls back to the 2D globe
   }
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-hidden', 'true');
@@ -56,7 +52,7 @@ export async function start(wrap) {
 
   // land dots
   const res = await fetch('/img/globe-dots.bin');
-  if (!res.ok) return;
+  if (!res.ok) return false;
   const pairs = new Int16Array(await res.arrayBuffer());
   const n = pairs.length / 2;
   const dots = new InstancedMesh(new CircleGeometry(DOT_RADIUS, 16), new MeshBasicMaterial({ color: '#8FD0E4' }), n);
@@ -87,24 +83,33 @@ export async function start(wrap) {
   let visible = true, last = 0, raf = 0;
   const loop = (t) => {
     raf = 0;
-    if (!visible || reduce.matches || document.hidden) return;
+    if (!visible || document.hidden) return;
     const dt = last ? Math.min((t - last) / 1000, 0.1) : 0;
     last = t;
-    spin.rotation.y += SPEED * dt;
+    spin.rotation.y += speed * dt;
     draw();
     raf = requestAnimationFrame(loop);
   };
-  const run = () => { if (!raf && visible && !reduce.matches && !document.hidden) { last = 0; raf = requestAnimationFrame(loop); } };
+  const run = () => { if (!raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(loop); } };
 
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(wrap);
   new ResizeObserver(fit).observe(wrap);
   document.addEventListener('visibilitychange', run);
-  reduce.addEventListener?.('change', () => { draw(); run(); });
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); wrap.classList.remove('live'); });
   canvas.addEventListener('webglcontextrestored', () => { fit(); wrap.classList.add('live'); run(); });
 
   wrap.appendChild(canvas);
   fit();
+  // make sure something was really drawn (a GPU or driver can fail without throwing):
+  // the pixel just below the top of the sphere must be painted
+  const gl = renderer.getContext();
+  const px = new Uint8Array(4);
+  gl.readPixels(Math.floor(gl.drawingBufferWidth / 2), Math.floor(gl.drawingBufferHeight * (1 - 0.1 / FRAME)), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  if (!gl.drawingBufferWidth || px[3] === 0) {
+    canvas.remove();
+    renderer.dispose();
+    return false;
+  }
   requestAnimationFrame(() => { wrap.classList.add('live'); run(); });
-  return { renderer, draw, spin };
+  return true;
 }
