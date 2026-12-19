@@ -65,35 +65,33 @@ A partial shows where a data block goes with a marker such as `<!--block:faq-->`
 | Support portal | `/support/` |
 | Contact | `/contact/` |
 
-## Hosting on Cloudflare Pages
+## Hosting on Cloudflare
 
-The site is hosted on Cloudflare Pages, connected to this repository. Every push to `main` updates the live site, and every other branch gets its own preview link.
+The site runs as a Cloudflare Worker named `enexe-website`, connected to this repository with Workers Builds. Every push to `main` updates the live site. The settings are in `wrangler.jsonc`: Cloudflare serves the pages in `dist/` directly, and only `/api/*` runs the code in `worker/index.js`.
 
-### First-time setup
+Dashboard build settings (Workers & Pages > enexe-website > Settings > Build): build command `npm run build`, deploy command `npx wrangler deploy`.
 
-1. Create a free account at [dash.cloudflare.com](https://dash.cloudflare.com/sign-up).
-2. Go to **Workers & Pages > Create application > Pages > Connect to Git**, and pick `enexe-website`.
-3. Build settings: framework preset **Astro**, build command `npm run build`, output directory `dist`.
-4. Turnstile (spam check): in **Turnstile > Add widget**, add the hostnames (`<project>.pages.dev`, then `www.enexepl.com`). Copy the site key and the secret key.
-5. In the Pages project, **Settings > Variables and secrets**, add:
+### Turning on the forms
+
+1. **Turnstile** (spam check): in the Cloudflare dashboard, **Turnstile > Add widget**. Add the hostnames (the `workers.dev` address now, `www.enexepl.com` at launch). Copy the site key and secret key.
+2. **Build variable** (Settings > Build > Variables and secrets): `PUBLIC_TURNSTILE_SITE_KEY` = the Turnstile site key. It is read when the site is built.
+3. **Runtime variables** (Settings > Variables and secrets):
 
 | Name | Type | Value |
 | --- | --- | --- |
-| `PUBLIC_TURNSTILE_SITE_KEY` | Text | Turnstile site key (used at build time) |
 | `TURNSTILE_SECRET` | Secret | Turnstile secret key |
 | `RESEND_API_KEY` | Secret | API key from [resend.com](https://resend.com), after verifying the sending domain |
 | `FORM_TO` | Text | Inbox for contact messages (to be confirmed) |
 | `SUPPORT_TO` | Text | Inbox for support requests (optional, defaults to `FORM_TO`) |
 | `FORM_FROM` | Text | Sender, for example `Enexe website <web@enexepl.com>` |
 
-6. Redeploy so the build picks up the site key.
-7. Optional: **Web Analytics** for the project (no cookies; already allowed by the security headers).
+4. Run a new deploy so the build picks up the site key.
 
-Until the variables are set, the forms answer "not set up yet" and visitors see the Enexe email and phone number instead.
+Until these are set, the forms answer "not set up yet" and visitors see the Enexe email and phone number instead.
 
 ### Going live on www.enexepl.com
 
-Add the custom domain under the Pages project's **Custom domains** tab and follow the DNS steps it shows. This needs access to the enexepl.com DNS, and is planned for launch week.
+Add `www.enexepl.com` under the Worker's **Settings > Domains & Routes** and follow the DNS steps it shows. This needs the enexepl.com DNS, and is planned for launch week. After that, turn off the `workers.dev` address there so search engines only see the real domain.
 
 ### Testing the forms locally
 
@@ -101,13 +99,13 @@ Create `.dev.vars` (ignored by git) with the variables above. Cloudflare's test 
 
 ```bash
 npm run build
-npx wrangler pages dev dist
+npx wrangler dev
 ```
 
 ## Still to do before launch
 
 - Apply the CTO's content update (see the content checklist in the launch plan).
-- Connect Cloudflare and set the form variables (see above).
+- Set the form variables (see above).
 - Redirects from old URLs (`public/_redirects`) and the social share image (`public/img/og-image.png`).
 - Privacy policy and terms text from Enexe.
 

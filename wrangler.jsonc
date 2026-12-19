@@ -1,0 +1,13 @@
+// Cloudflare Workers settings. The name must match the Worker in the Cloudflare dashboard.
+{
+  "name": "enexe-website",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+}

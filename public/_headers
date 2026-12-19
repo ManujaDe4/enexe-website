@@ -1,4 +1,4 @@
-# Security and caching headers for Cloudflare Pages.
+# Security and caching headers for Cloudflare (static assets).
 # If you add a script, font or image from another site, add its address to the
 # Content-Security-Policy below, or the browser will block it.
 
@@ -10,13 +10,6 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
   X-Frame-Options: DENY
-
-# preview copies on *.pages.dev must not show up in search results
-https://:project.pages.dev/*
-  X-Robots-Tag: noindex
-
-https://:version.:project.pages.dev/*
-  X-Robots-Tag: noindex
 
 /img/*
   Cache-Control: public, max-age=2592000
