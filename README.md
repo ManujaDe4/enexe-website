@@ -30,7 +30,7 @@ Node 20 or newer.
 | `src/pages/privacy.astro`, `terms.astro` | Placeholders until Enexe supplies the text |
 | `public/css/` | Styles. `prod.css` holds production-only rules |
 | `public/js/site.js` | All site behaviour |
-| `functions/api/contact.js`, `support.js` | Form endpoints (Cloudflare Pages Functions) |
+| `worker/index.js`, `wrangler.jsonc` | Cloudflare Worker: sends /api/contact and /api/support to the form handler |
 | `lib/forms.js` | Form checks, spam check and email sending |
 | `public/_headers` | Security headers and caching |
 | `public/_redirects` | Redirects from old URLs (list to be confirmed) |
