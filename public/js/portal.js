@@ -10,3 +10,6 @@
     if(!ok){(u.value.trim()?p:u).focus();return;}
     note.hidden=false;});
 })();
+(function(){var t=document.getElementById('pt-time');if(!t)return;
+var fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Colombo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+function tick(){t.textContent=fmt.format(new Date());}tick();setInterval(tick,1000);})();
