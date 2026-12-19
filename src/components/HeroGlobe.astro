@@ -1,25 +1,50 @@
 <script>
   // Loads the rotating globe only on pages that have it, after the page has rendered.
   // 3D (three.js) when the browser has WebGL, otherwise a lighter 2D version.
-  // Visitors who ask for less motion get a slower turn. ?globe=2d forces the 2D version (for testing).
+  // ?globe=2d forces the 2D version; ?globe=debug shows what the browser did (for testing).
   const wrap = document.querySelector<HTMLElement>('[data-globe]');
   if (wrap) {
-    const speed = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.02 : 0.05; // radians per second
+    const mode = new URLSearchParams(location.search).get('globe');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const speed = 0.09; // radians per second: one full turn in about 70 seconds
+    const log: string[] = [`reduced motion: ${reduced ? 'on' : 'off'}`];
+    const show = () => {
+      if (mode !== 'debug') return;
+      let box = document.getElementById('globe-debug');
+      if (!box) {
+        box = document.createElement('pre');
+        box.id = 'globe-debug';
+        box.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:9999;margin:0;padding:10px 12px;background:#fff;color:#111;font:12px/1.5 monospace;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.4);max-width:90vw;white-space:pre-wrap';
+        document.body.appendChild(box);
+      }
+      box.textContent = 'Globe check\n' + log.join('\n');
+    };
     const hasWebGL = () => {
       try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
     };
-    const flat = () => import('../scripts/globe2d.js').then((m) => m.start(wrap, speed));
+    const flat = async () => {
+      const m = await import('../scripts/globe2d.js');
+      const ok = await m.start(wrap, speed);
+      log.push(ok ? 'running: 2D globe' : '2D globe could not start');
+    };
     const go = async () => {
       try {
-        if (new URLSearchParams(location.search).get('globe') !== '2d' && hasWebGL()) {
+        const gl = hasWebGL();
+        log.push(`WebGL: ${gl ? 'yes' : 'no'}`);
+        if (mode !== '2d' && gl) {
           const m = await import('../scripts/globe3d.js');
-          if (await m.start(wrap, speed)) return;
+          if (await m.start(wrap, speed)) { log.push('running: 3D globe'); show(); return; }
+          log.push('3D globe drew nothing, using 2D');
         }
         await flat();
-      } catch {
-        try { await flat(); } catch { /* the still image stays */ }
+      } catch (e) {
+        log.push('error: ' + ((e as Error)?.message || e));
+        try { await flat(); } catch (e2) { log.push('error (2D): ' + ((e2 as Error)?.message || e2)); }
       }
+      show();
     };
+    log.push('loader: started');
+    show();
     if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1200 }); else setTimeout(go, 300);
   }
 </script>
