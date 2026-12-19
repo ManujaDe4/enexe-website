@@ -1,0 +1,8 @@
+<script>
+  // Loads the 3D globe only on pages that have the hero globe, after the page has rendered.
+  const wrap = document.querySelector<HTMLElement>('[data-globe]');
+  if (wrap) {
+    const go = () => import('../scripts/globe3d.js').then((m) => m.start(wrap)).catch(() => {});
+    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 300);
+  }
+</script>

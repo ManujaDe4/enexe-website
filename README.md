@@ -32,6 +32,7 @@ Node 20 or newer.
 | `public/js/site.js` | All site behaviour |
 | `worker/index.js`, `wrangler.jsonc` | Cloudflare Worker: sends /api/contact and /api/support to the form handler |
 | `lib/forms.js` | Form checks, spam check and email sending |
+| `src/scripts/globe3d.js` | Rotating hero globe (three.js). Dots: `public/img/globe-dots.bin`, made by `tools/make-globe-dots.mjs`; still image: `public/img/globe-hex.webp` |
 | `public/_headers` | Security headers and caching |
 | `public/_redirects` | Redirects from old URLs (list to be confirmed) |
 | `public/img/` | Images, client logos (`img/cl/`) and the logo |

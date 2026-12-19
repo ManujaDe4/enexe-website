@@ -4,3 +4,8 @@
 .hx[disabled]{opacity:.6;pointer-events:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .cf-turnstile{margin:18px 0 4px;min-height:65px}
+/* hero globe: poster image, replaced by the rotating 3D globe once it has drawn */
+.gw img{animation:none}
+.gw canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s ease}
+.gw.live canvas{opacity:1}
+.gw.live img{visibility:hidden;transition:visibility 0s .7s}
