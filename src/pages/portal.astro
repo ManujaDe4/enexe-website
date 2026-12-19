@@ -26,17 +26,16 @@ const title = 'Staff portal | Enexe';
   <section class="pt-card" aria-labelledby="pt-h">
     <i class="pt-scr s1" aria-hidden="true"></i><i class="pt-scr s2" aria-hidden="true"></i><i class="pt-scr s3" aria-hidden="true"></i><i class="pt-scr s4" aria-hidden="true"></i>
     <div class="pt-strip">
-      <span>ENX&nbsp;/&nbsp;Staff access</span>
+      <span>Staff access</span>
       <span class="pt-clock"><i class="pt-led" aria-hidden="true"></i>Colombo <time id="pt-time">--:--:--</time></span>
     </div>
     <div class="pt-in">
       <div class="pt-dots" aria-hidden="true"></div>
       <svg class="pt-mark" viewBox="0 0 1012 842" aria-hidden="true"><path d="M0,0 L170,0 L512,342 L342,342 Z" fill="#2C7FA3"/><path d="M342,342 L512,342 L261,593 L91,593 Z" fill="#FFFFFF"/><path d="M614,70 L784,70 L538,316 L454,232 Z" fill="#E5502E"/><path d="M538,370 L1012,842 L842,842 L454,453 Z" fill="#E5502E"/></svg>
-      <h1 id="pt-h">Welcome<br><em>back.</em></h1>
-      <p class="pt-sub">Sign in with your Enexe work account.</p>
+      <h1 id="pt-h">Sign <em>in.</em></h1>
       <form id="pt-form" novalidate>
         <div class="pt-f">
-          <div class="pt-lr"><label for="pt-user"><b>01</b>Work email or employee ID</label></div>
+          <div class="pt-lr"><label for="pt-user"><b>01</b>Email or ID</label></div>
           <input id="pt-user" name="username" autocomplete="username" required spellcheck="false">
           <span class="pt-ln" aria-hidden="true"></span>
           <div class="pt-err" id="pt-user-e"></div>
@@ -47,25 +46,15 @@ const title = 'Staff portal | Enexe';
           <span class="pt-ln" aria-hidden="true"></span>
           <div class="pt-err" id="pt-pass-e"></div>
         </div>
-        <div class="pt-row">
-          <label class="pt-chk"><input type="checkbox" name="remember"><span class="pt-box" aria-hidden="true"></span>Keep me signed in</label>
-          <a href="mailto:info@enexepl.com?subject=Staff%20portal%20password%20reset">Forgot password?</a>
-        </div>
+        <div class="pt-row"><a href="mailto:info@enexepl.com?subject=Staff%20portal%20password%20reset">Forgot password?</a></div>
         <button class="pt-btn" type="submit"><span>Sign in</span><svg width="44" height="40" viewBox="0 0 56 52" aria-hidden="true"><polygon points="15,2 41,2 54,26 41,50 15,50 2,26" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M22 26 L34 26 M29 21 L34 26 L29 31" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <p class="pt-note" id="pt-note" role="status" hidden>Sign-in isn't connected yet. This page is a preview of the staff portal.</p>
+        <p class="pt-note" id="pt-note" role="status" hidden>Preview only. Sign-in is not connected yet.</p>
       </form>
-    </div>
-    <div class="pt-strip pt-strip-b">
-      <span>6.88°N&nbsp;&nbsp;79.87°E</span>
-      <a href="/support/">Client? Log a request&nbsp;→</a>
     </div>
   </section>
   </div>
 </main>
-<footer class="pt-foot">
-  <span>© 2026 ENEXE (Private) Limited</span>
-  <span>Authorised Enexe staff only.</span>
-</footer>
+<footer class="pt-foot"><span>© 2026 ENEXE (Private) Limited</span></footer>
 <script is:inline src="/js/portal.js" defer></script>
 </body>
 </html>

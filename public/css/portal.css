@@ -68,3 +68,20 @@ html,body{margin:0;min-height:100%}
 .pt-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px clamp(20px,4vw,48px) 22px;color:rgba(255,255,255,.45);font:500 10.5px/1.6 "Roboto Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
 @media(max-width:480px){.pt-strip-b span{display:none}.pt-strip-b{justify-content:center}.pt-in{padding:32px 24px 26px 44px}.pt-in::before,.pt-in::after{left:18px}.pt-strip{padding:0 22px}.pt-card h1{font-size:44px}.pt-foot{justify-content:center;text-align:center}}
 .pt-strip a{white-space:nowrap}
+/* compact, no-scroll */
+html,body{height:100%;overflow:hidden}
+.pt{height:100vh;height:100dvh;min-height:0}
+.pt-main{min-height:0;padding:0 20px}
+.pt-frame{max-width:380px}
+.pt-in{padding:30px 34px 26px 48px}
+.pt-in::before{left:22px;top:30px;bottom:26px}.pt-in::after{left:22px;top:30px}
+.pt-mark{width:34px;margin:0 0 22px}
+.pt-card h1{font-size:44px;margin:0 0 26px}
+.pt-strip{height:42px;padding:0 24px}
+.pt-row{justify-content:flex-end;margin:0 0 22px;font-size:13px}
+.pt-btn{height:52px}
+.pt-err{min-height:20px}
+.pt-top{padding:20px clamp(20px,4vw,48px)}
+.pt-foot{justify-content:center;padding:14px 20px 18px}
+@media(max-height:640px){.pt-top{padding:12px 20px}.pt-mark{display:none}.pt-card h1{font-size:36px;margin-bottom:16px}.pt-in{padding-top:22px;padding-bottom:20px}.pt-foot{display:none}}
+@media(max-width:480px){.pt-in{padding:26px 24px 22px 42px}.pt-in::before,.pt-in::after{left:16px}}
