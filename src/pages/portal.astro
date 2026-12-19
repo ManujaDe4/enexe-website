@@ -1,0 +1,49 @@
+---
+const title = 'Staff portal | Enexe';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14163D">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32x32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,300..600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/portal.css">
+</head>
+<body class="pt">
+<div class="pt-bg" aria-hidden="true"></div>
+<header class="pt-top">
+  <a href="/" class="pt-logo"><img src="/img/logo-white.svg" alt="ENEXE" width="132" height="40"></a>
+  <a href="/" class="pt-back"><span aria-hidden="true">←</span> Back to website</a>
+</header>
+<main class="pt-main">
+  <section class="pt-card" aria-labelledby="pt-h">
+    <p class="pt-eyb">Staff portal</p>
+    <h1 id="pt-h">Sign in</h1>
+    <p class="pt-sub">Use your Enexe work account to open the support desk.</p>
+    <form id="pt-form" novalidate>
+      <label for="pt-user">Work email or employee ID</label>
+      <input id="pt-user" name="username" autocomplete="username" required>
+      <div class="pt-err" id="pt-user-e"></div>
+      <div class="pt-lr"><label for="pt-pass">Password</label><a href="mailto:info@enexepl.com?subject=Staff%20portal%20password%20reset">Forgot password?</a></div>
+      <div class="pt-pw"><input id="pt-pass" name="password" type="password" autocomplete="current-password" required><button type="button" id="pt-eye" aria-label="Show password" aria-pressed="false">Show</button></div>
+      <div class="pt-err" id="pt-pass-e"></div>
+      <label class="pt-chk"><input type="checkbox" name="remember"> Keep me signed in on this device</label>
+      <button class="pt-btn" type="submit">Sign in</button>
+      <p class="pt-note" id="pt-note" role="status" hidden>Sign-in isn't connected yet. This page is a preview of the staff portal.</p>
+    </form>
+    <div class="pt-alt">Not Enexe staff? <a href="/support/">Log a support request</a></div>
+  </section>
+</main>
+<footer class="pt-foot">
+  <span>© 2026 ENEXE (Private) Limited</span>
+  <span>Authorised Enexe staff only.</span>
+</footer>
+<script is:inline src="/js/portal.js" defer></script>
+</body>
+</html>
