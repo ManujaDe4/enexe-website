@@ -1,0 +1,38 @@
+---
+/* Full-screen menu for phones and tablets (1100px and below). Opened by #burger in the header; behaviour is in public/js/site.js. */
+const { path } = Astro.props;
+const items = [
+  { label: 'Home', href: '/' },
+  { label: 'About us', id: 'about', links: [
+    ['About Enexe', '/about/'], ['People & workplace', '/about/people/'], ['Island-wide coverage', '/about/coverage/'],
+    ['Clients & partners', '/about/clients/'], ['Global alliance', '/about/alliance/'], ['Policies', '/about/policies/'] ] },
+  { label: 'Our offerings', id: 'offerings', links: [
+    ['All offerings', '/offerings/'], ['Infrastructure management', '/offerings/infrastructure-management/'],
+    ['Infrastructure migrations', '/offerings/infrastructure-migrations/'], ['IT staffing', '/offerings/it-staffing/'],
+    ['Equipment rental', '/offerings/equipment-rental/'] ] },
+  { label: 'Support', href: '/support/' },
+  { label: 'Contact us', href: '/contact/' },
+];
+const cur = (h) => (h === path ? 'page' : undefined);
+const has = (it) => it.links?.some(([, h]) => h === path) ?? false;
+---
+<nav class="mnav" id="mnav" aria-label="Menu" inert>
+  <div class="mn-in">
+    <ul class="mn-list">
+      {items.map((it) => it.links ? (
+        <li class:list={['mn-g', { open: has(it) }]}>
+          <button type="button" class:list={['mn-top', { on: has(it) }]} aria-expanded={String(has(it))} aria-controls={`mn-${it.id}`}>{it.label}<i class="mn-plus" aria-hidden="true"></i></button>
+          <div class="mn-sub" id={`mn-${it.id}`}><ul>
+            {it.links.map(([l, h]) => <li><a href={h} aria-current={cur(h)}>{l}</a></li>)}
+          </ul></div>
+        </li>
+      ) : (
+        <li><a class:list={['mn-top', { on: cur(it.href) }]} href={it.href} aria-current={cur(it.href)}>{it.label}</a></li>
+      ))}
+    </ul>
+    <div class="mn-foot">
+      <a href="tel:+94115484648">+94 11 548 4648</a>
+      <a href="mailto:info@enexepl.com">info@enexepl.com</a>
+    </div>
+  </div>
+</nav>

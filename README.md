@@ -2,7 +2,7 @@
 
 The public website for Enexe (Private) Limited, www.enexepl.com.
 
-Built with [Astro](https://astro.build) as a fully static site. Every page is plain HTML and CSS, with one small script (`public/js/site.js`) for the menu, search, forms, tabs and the coverage map.
+Built with [Astro](https://astro.build) as a fully static site. Every page is plain HTML and CSS, with one small script (`public/js/site.js`) for the menus, search, forms, tabs and the coverage map.
 
 ## Run it locally
 

@@ -51,16 +51,18 @@ export async function start(wrap, speed) {
   };
 
   let visible = true, last = 0, raf = 0;
+  const covered = () => document.hidden || document.documentElement.classList.contains('mopen'); // tab hidden or mobile menu open
   const loop = (t) => {
     raf = 0;
-    if (!visible || document.hidden) return;
+    if (!visible || covered()) return;
     if (t - last >= 33) { spin += speed * Math.min((t - last) / 1000, 0.1) * (last ? 1 : 0); last = t; draw(); }
     raf = requestAnimationFrame(loop);
   };
-  const run = () => { if (!raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(loop); } };
+  const run = () => { if (!raf && visible && !covered()) { last = 0; raf = requestAnimationFrame(loop); } };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(wrap);
   new ResizeObserver(fit).observe(wrap);
   document.addEventListener('visibilitychange', run);
+  document.addEventListener('mnav', run);
   wrap.appendChild(canvas);
   fit();
   requestAnimationFrame(() => { wrap.classList.add('live'); run(); });

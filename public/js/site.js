@@ -25,9 +25,10 @@ secs.forEach((s, i) => {
   rail.appendChild(a);
 });
 const hero = $('.ghero', main);
+let menuShown = false; // the header turns dark while the mobile menu covers the page
 function onScroll() {
   hdr.classList.toggle('sc', scrollY > 10);
-  if (hero) hdr.classList.toggle('dk', scrollY < hero.offsetHeight - 90);
+  hdr.classList.toggle('dk', menuShown || !!hero && scrollY < hero.offsetHeight - 90);
   const max = document.documentElement.scrollHeight - innerHeight; fill.style.height = (max > 0 ? scrollY / max * 100 : 0) + '%';
   let cur = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .45) cur = i; });
   $$('a', rail).forEach((a, i) => a.classList.toggle('on', i === cur));
@@ -43,8 +44,45 @@ document.addEventListener('click', e => {
 });
 $$('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
 
-/* mobile menu */
-$('#burger')?.addEventListener('click', () => { const o = menu.classList.toggle('mob'); $('#burger').setAttribute('aria-expanded', String(o)); });
+/* mobile menu: the header stays usable (the burger becomes the close button), everything else goes inert */
+const burger = $('#burger'), mnav = $('#mnav'), root = document.documentElement;
+let menuOpen = false, menuTimer = 0;
+const behind = () => [...document.body.children].filter(el => el !== hdr && el !== mnav && el.tagName !== 'SCRIPT');
+function setMenu(open, { focus = false, instant = false } = {}) {
+  if (!mnav || open === menuOpen) return;
+  menuOpen = open; clearTimeout(menuTimer);
+  burger.setAttribute('aria-expanded', String(open));
+  mnav.inert = !open; behind().forEach(el => { el.inert = open; });
+  mnav.classList.toggle('now', instant);
+  if (open) {
+    const bar = innerWidth - root.clientWidth; // keep the page from shifting when a classic scrollbar goes away
+    if (bar) document.body.style.paddingRight = hdr.style.paddingRight = bar + 'px';
+    root.classList.add('mopen'); mnav.scrollTop = 0; menuShown = true; onScroll();
+  }
+  mnav.classList.toggle('on', open);
+  if (!open) {
+    if (focus) burger.focus();
+    const done = () => { root.classList.remove('mopen'); document.body.style.paddingRight = hdr.style.paddingRight = ''; menuShown = false; onScroll(); document.dispatchEvent(new Event('mnav')); };
+    if (instant || reduce) done(); else menuTimer = setTimeout(done, 380); // matches the slide in prod.css
+  }
+}
+if (burger && mnav) {
+  burger.addEventListener('click', () => setMenu(!menuOpen));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen) setMenu(false, { focus: true }); });
+  mnav.addEventListener('click', e => {
+    const t = e.target.closest('button.mn-top');
+    if (t) {
+      const open = t.getAttribute('aria-expanded') !== 'true';
+      $$('button.mn-top', mnav).forEach(b => { const on = b === t && open; b.setAttribute('aria-expanded', String(on)); b.parentElement.classList.toggle('open', on); });
+      return;
+    }
+    const a = e.target.closest('a[aria-current="page"]'); // already here: just close and go to the top
+    if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); setMenu(false, { focus: true }); scrollTo({ top: 0, behavior: 'instant' }); }
+  });
+  $('#sbtn')?.addEventListener('click', () => setMenu(false, { instant: true }));
+  matchMedia('(min-width:1101px)').addEventListener('change', m => { if (m.matches) setMenu(false, { instant: true }); });
+  addEventListener('pageshow', e => { if (e.persisted) setMenu(false, { instant: true }); });
+}
 
 /* search (index built at deploy time) */
 const sbox = $('#sbox'), sq = $('#sq'), sres = $('#sres'); let idx = null;

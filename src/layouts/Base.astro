@@ -1,5 +1,6 @@
 ---
 import pages from '../data/pages.json';
+import MobileMenu from '../components/MobileMenu.astro';
 const parts = import.meta.glob('../partials/*.html', { query: '?raw', import: 'default', eager: true });
 const part = (n) => parts[`../partials/${n}.html`] ?? '';
 const { page, title, description, noindex = false } = Astro.props;
@@ -41,6 +42,7 @@ const org = { '@context': 'https://schema.org', '@type': 'Organization', name: '
 <body data-page={page}>
 <a class="skip" href="#main">Skip to content</a>
 <Fragment set:html={header} />
+<MobileMenu path={Astro.url.pathname} />
 <Fragment set:html={part('social')} />
 <nav class="rail" id="rail" aria-label="Sections"><div class="bar"></div><div class="fill" id="fill"></div></nav>
 <main class="view on" id="main" data-view={page} data-title={title}><slot /></main>
