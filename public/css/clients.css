@@ -74,6 +74,5 @@
  .q{padding:22px 0;font-size:19px}
  .fin{padding:64px 0 40px;gap:30px}
  .kpis{grid-template-columns:1fr 1fr}
- .vendors{grid-template-columns:repeat(3,minmax(0,1fr))}
  .sectors{gap:10px}
 }

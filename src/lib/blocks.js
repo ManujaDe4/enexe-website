@@ -5,6 +5,7 @@ import clients from '../data/clients.json';
 import faq from '../data/faq.json';
 import coverage from '../data/coverage.json';
 import services from '../data/services.json';
+import vendors from '../data/vendors.json';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
@@ -55,6 +56,21 @@ const faqHome = () => faqItems(faq.groups.flatMap((g) => g.items).filter((x) => 
 const faqAll = () => faq.groups.map((g, n) => `<section class="sec fq" id="${g.id}" data-sec><div class="wrap"><h2 class="l">${esc(g.title)}</h2>${faqItems(g.items, g.id, !n)}</div></section>`).join('');
 export const faqSchema = () => faq.groups.flatMap((g) => g.items).map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } }));
 
+// Technology partner logos. arg: core, core-small, alliance or alliance-dark.
+// Every logo gets about the same visible area, so wide and square marks look balanced.
+function vendorLogos(arg) {
+  const [set, look] = arg.split('-');
+  const [area, maxW, maxH] = { small: [2100, 84, 38], dark: [1500, 72, 30] }[look] ?? [3300, 108, 50];
+  const items = vendors.sets[set].map((id) => {
+    const { name, ratio, symbol } = vendors.brands[id];
+    if (!ratio) return `<li class="vt"><span>${esc(name)}</span></li>`;
+    const w = Math.min(Math.sqrt(area * ratio), maxW, maxH * ratio);
+    const img = (alt) => `<img src="/img/vendors/${id}.svg" alt="${alt}" width="${Math.round(w)}" height="${Math.round(w / ratio)}" loading="lazy">`;
+    return look === 'dark' && !symbol ? `<li>${img(esc(name))}</li>` : `<li>${img('')}<span>${esc(name)}</span></li>`;
+  }).join('');
+  return `<ul class="vg ${look ?? ''}">${items}</ul>`;
+}
+
 // Spam check on the forms. The site key is public; set PUBLIC_TURNSTILE_SITE_KEY
 // in the Cloudflare build settings. Without it (local work) the widget is left out.
 const SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
@@ -66,7 +82,7 @@ const hubData = () => `<script type="application/json" id="hubdata">${JSON.strin
 
 const year = () => String(new Date().getFullYear());
 
-const BLOCKS = { 'client-tabs': clientTabs, 'client-marquee': clientMarquee, faq: faqHome, 'faq-all': faqAll, hubdata: hubData, turnstile, cta, 'other-offerings': otherOfferings, year };
+const BLOCKS = { 'client-tabs': clientTabs, 'client-marquee': clientMarquee, faq: faqHome, 'faq-all': faqAll, hubdata: hubData, turnstile, cta, vendors: vendorLogos, 'other-offerings': otherOfferings, year };
 
 export function render(html) {
   return html.replace(/<!--block:([\w-]+)(?::([\w-]+))?-->/g, (m, k, arg) => (BLOCKS[k] ? BLOCKS[k](arg) : m));

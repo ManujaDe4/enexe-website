@@ -25,7 +25,7 @@ p{line-height:1.6}
 .hx{font-size:16px}
 .drop b,.di b{font-family:'DM Sans',Inter,sans-serif;font-weight:500;letter-spacing:-.01em;font-size:15.5px}
 .tag{font-family:'DM Sans',Inter,sans-serif;font-weight:400;letter-spacing:-.01em}
-.vendors div,.chips.logo span{font-family:'DM Sans',Inter,sans-serif;font-weight:500}
+.chips.logo span{font-family:'DM Sans',Inter,sans-serif;font-weight:500}
 @media(max-width:760px){.secno{top:24px;font-size:11px}.q{font-size:18px}}
 .gh{max-width:none}
 .gh em{display:block}

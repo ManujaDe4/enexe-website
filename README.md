@@ -25,6 +25,7 @@ Node 20 or newer.
 | `src/data/pages.json` | Page list: URL, browser title, meta description |
 | `src/data/clients.json` | Client groups, tabs and logos, and the home page logo rows |
 | `src/data/faq.json` | Questions and answers, by group; `"home": true` also shows one on the home page |
+| `src/data/vendors.json` | Technology partner logos and which ones each section shows |
 | `src/data/services.json` | The six services, used for the "Other offerings" cards and search engine data |
 | `src/data/coverage.json` | Service hubs shown on the coverage map |
 | `src/lib/blocks.js` | Turns the data files into page HTML |
@@ -46,6 +47,7 @@ Node 20 or newer.
 - **Text on a page:** edit that page's file in `src/partials/`.
 - **Page title or search description:** edit `src/data/pages.json`.
 - **Clients:** add the logo to `public/img/cl/` as a transparent PNG, then add it to a group in `src/data/clients.json` (and to `home_rows` to show it on the home page).
+- **Technology partners:** save the logo as `public/img/vendors/<id>.svg`, cropped to its edges, then set its `ratio` (width divided by height) in `src/data/vendors.json`. A partner without a `ratio` shows its name.
 - **FAQ:** edit `src/data/faq.json`.
 - **Service hubs:** edit `src/data/coverage.json`.
 - **New page:** add `src/partials/<key>.html` and an entry in `src/data/pages.json`, then link it from `header.html`, `footer.html` and `MobileMenu.astro`.

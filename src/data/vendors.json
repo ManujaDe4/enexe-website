@@ -1,0 +1,22 @@
+{
+ "_help": "Technology partner logos. Files are public/img/vendors/<id>.svg; ratio is width divided by height. A brand without a ratio has no logo file yet, so its name is shown instead. symbol means the logo has no name in it.",
+ "brands": {
+  "hp": { "name": "HP", "ratio": 1 },
+  "dell": { "name": "Dell", "ratio": 1 },
+  "ibm": { "name": "IBM", "ratio": 2.5 },
+  "cisco": { "name": "Cisco", "ratio": 1.897 },
+  "fujitsu": { "name": "Fujitsu", "ratio": 1.333, "symbol": true },
+  "juniper": { "name": "Juniper", "ratio": 3.66 },
+  "hitachi": { "name": "Hitachi", "ratio": 6.192 },
+  "hpe": { "name": "HPE", "ratio": 3.481, "symbol": true },
+  "aruba": { "name": "Aruba", "ratio": 3.923 },
+  "oracle": { "name": "Oracle", "ratio": 7.694 },
+  "huawei": { "name": "Huawei", "ratio": 1.327, "symbol": true },
+  "ruckus": { "name": "Ruckus" },
+  "brocade": { "name": "Brocade" }
+ },
+ "sets": {
+  "core": ["hp", "dell", "ibm", "cisco", "fujitsu", "juniper", "hitachi"],
+  "alliance": ["ibm", "dell", "hpe", "cisco", "aruba", "hitachi", "oracle", "ruckus", "huawei", "brocade", "juniper"]
+ }
+}
