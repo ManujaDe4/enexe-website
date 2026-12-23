@@ -219,7 +219,7 @@ h2.l::after{margin-left:0}
 .row .pic{overflow:visible}.row .pic img{border-radius:10px}
 .menu>li>a.on{position:relative}.menu>li>a.on::after{content:"";position:absolute;left:16px;right:16px;bottom:2px;height:2px;background:var(--red);border-radius:2px}
 .vm div:first-child{border-top:4px solid var(--blue)}
-.vm div:last-child{background:linear-gradient(140deg,rgba(31,33,85,.92),rgba(31,33,85,.8)),url(/img/bg-fibre.jpg) center/cover}
+.vm div:last-child{background:linear-gradient(140deg,rgba(31,33,85,.92),rgba(31,33,85,.8)),url(/img/bg-fibre.webp) center/cover}
 .steps div{border-top:4px solid var(--blue)}.steps div:last-child{border-top-color:var(--red)}
 .office{border-left:4px solid var(--blue)}
 .card:not(.dk){border-bottom:4px solid var(--blue)}
@@ -330,7 +330,7 @@ h2.l::after{margin-left:0}
 .mh b{display:block;font-size:16px;color:var(--ink)}.mh small{color:var(--txt);font-size:13px}
 .mh:hover{border-color:var(--blue);transform:translateX(4px)}
 .mh.on{border-color:var(--nav);box-shadow:0 12px 28px rgba(31,33,85,.1);border-left:4px solid var(--red)}
-.mdet{border-radius:16px;padding:26px;color:#fff;background:linear-gradient(140deg,rgba(20,22,61,.95),rgba(31,33,85,.85)),url(/img/bg-network.jpg) center/cover}
+.mdet{border-radius:16px;padding:26px;color:#fff;background:linear-gradient(140deg,rgba(20,22,61,.95),rgba(31,33,85,.85)),url(/img/bg-network.webp) center/cover}
 .mdet.fx{animation:vin .45s ease}
 .mdet h3{color:#fff;margin:4px 0 10px}.mdet p{color:#D5DCEF;margin-bottom:12px}.mdet .dl2{color:#8FD0E4;font-size:14px;line-height:1.5}
 .mdet .eyb{margin:0}

@@ -24,17 +24,21 @@ Node 20 or newer.
 | `src/partials/*.html` | The body of each page |
 | `src/data/pages.json` | Page list: URL, browser title, meta description |
 | `src/data/clients.json` | Client groups, tabs and logos, and the home page logo rows |
-| `src/data/faq.json` | Home page questions and answers |
+| `src/data/faq.json` | Questions and answers, by group; `"home": true` also shows one on the home page |
+| `src/data/services.json` | The six services, used for the "Other offerings" cards and search engine data |
 | `src/data/coverage.json` | Service hubs shown on the coverage map |
 | `src/lib/blocks.js` | Turns the data files into page HTML |
-| `src/pages/privacy.astro`, `terms.astro` | Placeholders until Enexe supplies the text |
+| `src/lib/schema.js` | Structured data (JSON-LD) for search engines |
+| `src/pages/privacy.astro`, `terms.astro` | Draft text, hidden from search engines until Enexe approves it |
+| `src/pages/portal.astro` | Staff portal sign-in page (design only, not connected) |
+| `src/components/MobileMenu.astro` | Menu for phones and tablets, with its own list of links |
 | `public/css/` | Styles. `prod.css` holds production-only rules |
 | `public/js/site.js` | All site behaviour |
 | `worker/index.js`, `wrangler.jsonc` | Cloudflare Worker: sends /api/contact and /api/support to the form handler |
 | `lib/forms.js` | Form checks, spam check and email sending |
 | `src/scripts/globe3d.js`, `globe2d.js` | Rotating hero globe: three.js, or a 2D canvas version when WebGL is missing (test with `/?globe=2d`). Dots: `public/img/globe-dots.bin`, made by `tools/make-globe-dots.mjs`; still image: `public/img/globe-hex.webp` |
 | `public/_headers` | Security headers and caching |
-| `public/_redirects` | Redirects from old URLs (list to be confirmed) |
+| `public/_redirects` | Redirects from the old WordPress addresses |
 | `public/img/` | Images, client logos (`img/cl/`) and the logo |
 
 ## Updating content
@@ -44,8 +48,10 @@ Node 20 or newer.
 - **Clients:** add the logo to `public/img/cl/` as a transparent PNG, then add it to a group in `src/data/clients.json` (and to `home_rows` to show it on the home page).
 - **FAQ:** edit `src/data/faq.json`.
 - **Service hubs:** edit `src/data/coverage.json`.
+- **New page:** add `src/partials/<key>.html` and an entry in `src/data/pages.json`, then link it from `header.html`, `footer.html` and `MobileMenu.astro`.
+- **Privacy and terms:** once approved, remove the draft badge and `noindex` in each file, and add the two paths to `src/pages/sitemap.xml.js`.
 
-A partial shows where a data block goes with a marker such as `<!--block:faq-->`. The search index is rebuilt from the page text on every build.
+A partial shows where a data block goes with a marker such as `<!--block:faq-->`. Some blocks take a value, such as `<!--block:cta:rental-->`, which preselects a topic in the contact form. The search index is rebuilt from the page text on every build.
 
 ## Site map
 
@@ -54,6 +60,7 @@ A partial shows where a data block goes with a marker such as `<!--block:faq-->`
 | Home | `/` |
 | About | `/about/` |
 | People and workplace | `/about/people/` |
+| Careers | `/about/careers/` |
 | Island-wide coverage | `/about/coverage/` |
 | Clients | `/about/clients/` |
 | Alliance partners | `/about/alliance/` |
@@ -63,7 +70,11 @@ A partial shows where a data block goes with a marker such as `<!--block:faq-->`
 | Infrastructure migrations | `/offerings/infrastructure-migrations/` |
 | IT staffing | `/offerings/it-staffing/` |
 | Equipment rental | `/offerings/equipment-rental/` |
-| Support portal | `/support/` |
+| End devices and helpdesk | `/offerings/end-device-management/` |
+| Cyber and network security | `/offerings/cyber-security/` |
+| Client support | `/support/` |
+| FAQ | `/faq/` |
+| Staff portal | `/portal/` |
 | Contact | `/contact/` |
 
 ## Hosting on Cloudflare
@@ -107,7 +118,8 @@ npx wrangler dev
 
 - Apply the CTO's content update (see the content checklist in the launch plan).
 - Set the form variables (see above).
-- Redirects from old URLs (`public/_redirects`) and the social share image (`public/img/og-image.png`).
-- Privacy policy and terms text from Enexe.
+- Approval of the privacy policy and terms.
+- The two policy PDFs, if the full documents should be downloadable.
+- The staff portal login.
 
 Until the form backend is live, the forms show the Enexe email and phone number if sending fails.

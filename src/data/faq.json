@@ -1,29 +1,109 @@
 {
-  "_help": "Home page FAQ. \"a\" is HTML, so keep the <p> tags. The first question opens by default.",
-  "items": [
+  "_help": "Questions for the FAQ page, by group. \"a\" is HTML, so keep the <p> tags. Add \"home\": true to show a question on the home page too; the first of those opens by default.",
+  "groups": [
     {
-      "q": "What does Enexe do?",
-      "a": "<p>Enexe (Pvt) Ltd is a Sri Lankan IT services company established in 2001. We provide IT infrastructure management, infrastructure migrations, IT staffing and IT equipment rental for telecoms, banks, enterprises and government agencies.</p>"
+      "id": "general",
+      "title": "About Enexe",
+      "items": [
+        {
+          "q": "What does Enexe do?",
+          "a": "<p>Enexe (Pvt) Ltd is a Sri Lankan IT services company established in 2001. We provide IT infrastructure management, infrastructure migrations, IT staffing and IT equipment rental for telecoms, banks, enterprises and government agencies.</p>",
+          "home": true
+        },
+        {
+          "q": "Where are your offices?",
+          "a": "<p>Our head office is at No. 37/1/1, Kirulapone Avenue, Colombo 05, and we have a branch at No. 29/1, Purana Road, Wattegedara, Maharagama. <a href=\"/contact/\">See both on the map</a>.</p>"
+        },
+        {
+          "q": "Which parts of Sri Lanka do you cover?",
+          "a": "<p>The whole island. Engineers and spare parts work from five regional hubs in Colombo, Kandy, Matara, Anuradhapura and Badulla, plus service locations across the country. <a href=\"/about/coverage/\">See our coverage</a>.</p>"
+        }
+      ]
     },
     {
-      "q": "What hardware manufacturers does Enexe support for third-party maintenance?",
-      "a": "<p>As the exclusive Sri Lanka and Maldives partner of MVSS Australia, ENEXE (Pvt) Ltd provides comprehensive post-warranty and EOSL hardware support across 11+ global platforms including IBM, Dell Technologies, HPE, Cisco Systems, Aruba, Hitachi Data Systems, Oracle, Ruckus Networks, Huawei, Brocade, and Juniper Networks.</p>"
+      "id": "maintenance",
+      "title": "Maintenance and service levels",
+      "items": [
+        {
+          "q": "What hardware manufacturers does Enexe support for third-party maintenance?",
+          "a": "<p>As the exclusive Sri Lanka and Maldives partner of MVSS Australia, ENEXE (Pvt) Ltd provides comprehensive post-warranty and EOSL hardware support across 11+ global platforms including IBM, Dell Technologies, HPE, Cisco Systems, Aruba, Hitachi Data Systems, Oracle, Ruckus Networks, Huawei, Brocade, and Juniper Networks.</p>",
+          "home": true
+        },
+        {
+          "q": "What Service Level Agreements (SLAs) are available for data centers?",
+          "a": "<p>We offer customized SLAs designed for enterprise environments, including 24/7 2-Hour Mission Critical Emergency Response, 24/7 4-Hour Onsite Field Response with genuine pre-tested spare parts, and 8x5 Next Business Day support nationwide.</p>",
+          "home": true
+        },
+        {
+          "q": "How much can enterprises save with third-party hardware maintenance?",
+          "a": "<p>Enterprises typically save up to 70% on annual post-warranty and End-of-Service-Life (EOSL) hardware maintenance costs compared to OEM manufacturer support.</p>",
+          "home": true
+        },
+        {
+          "q": "Can you keep supporting equipment after the manufacturer stops?",
+          "a": "<p>Yes. We notify clients of OEM End-of-Service and End-of-Life dates for upgrade planning, and our tailored maintenance lets you keep using hardware beyond those dates.</p>",
+          "home": true
+        },
+        {
+          "q": "How quickly can you supply spare parts?",
+          "a": "<p>More than 10,000 multi-vendor replacement components are staged across our hubs for immediate 2-hour dispatch.</p>"
+        },
+        {
+          "q": "Do you look after laptops, printers and UPS systems?",
+          "a": "<p>Yes. We maintain and repair laptops, desktops, printers and UPS systems across all major brands, island-wide. <a href=\"/offerings/end-device-management/\">More about end devices and helpdesk</a>.</p>"
+        }
+      ]
     },
     {
-      "q": "What Service Level Agreements (SLAs) are available for data centers?",
-      "a": "<p>We offer customized SLAs designed for enterprise environments, including 24/7 2-Hour Mission Critical Emergency Response, 24/7 4-Hour Onsite Field Response with genuine pre-tested spare parts, and 8x5 Next Business Day support nationwide.</p>"
+      "id": "migrations",
+      "title": "Migrations and cloud",
+      "items": [
+        {
+          "q": "How does Enexe achieve zero downtime during infrastructure and cloud migrations?",
+          "a": "<p>Our migration approach focuses on zero customer downtime through dual-path workload replication, continuous data monitoring, virtualization staging (VMware, OpenShift, Nutanix, Proxmox), and instant rollback procedures.</p>",
+          "home": true
+        },
+        {
+          "q": "Which platforms do you work with?",
+          "a": "<p>VMware, Red Hat OpenShift, Nutanix and Proxmox for virtualisation, and AWS, Azure and GCP for cloud.</p>"
+        },
+        {
+          "q": "When does the migration work happen?",
+          "a": "<p>Most tasks are completed outside business hours or at weekends. A parallel environment is built and fully tested before go-live.</p>"
+        }
+      ]
     },
     {
-      "q": "How does Enexe achieve zero downtime during infrastructure and cloud migrations?",
-      "a": "<p>Our migration approach focuses on zero customer downtime through dual-path workload replication, continuous data monitoring, virtualization staging (VMware, OpenShift, Nutanix, Proxmox), and instant rollback procedures.</p>"
+      "id": "staffing-rental",
+      "title": "Staffing and rental",
+      "items": [
+        {
+          "q": "How do you select IT staff?",
+          "a": "<p>Every candidate goes through three stages: a behavioural evaluation, technical testing against your requirements, and an English proficiency check. We then present a shortlist and you make the final choice.</p>"
+        },
+        {
+          "q": "What equipment can we rent?",
+          "a": "<p>Servers, storage and networking hardware, on flexible short-term or long-term terms. <a href=\"/offerings/equipment-rental/\">More about equipment rental</a>.</p>"
+        }
+      ]
     },
     {
-      "q": "How much can enterprises save with third-party hardware maintenance?",
-      "a": "<p>Enterprises typically save up to 70% on annual post-warranty and End-of-Service-Life (EOSL) hardware maintenance costs compared to OEM manufacturer support.</p>"
-    },
-    {
-      "q": "Can you keep supporting equipment after the manufacturer stops?",
-      "a": "<p>Yes. We notify clients of OEM End-of-Service and End-of-Life dates for upgrade planning, and our tailored maintenance lets you keep using hardware beyond those dates.</p>"
+      "id": "support",
+      "title": "Getting support",
+      "items": [
+        {
+          "q": "How do I log a support request?",
+          "a": "<p>Use the <a href=\"/support/\">client support form</a>. You get a ticket number to quote when you email or call us.</p>"
+        },
+        {
+          "q": "What if a critical system is down?",
+          "a": "<p>Log the request with the priority set to critical, then call us as well on <a href=\"tel:+94115484648\">+94 11 548 4648</a>.</p>"
+        },
+        {
+          "q": "Who is the Support Portal for?",
+          "a": "<p>The Support Portal sign-in is for Enexe employees. Clients use the <a href=\"/support/\">client support form</a>.</p>"
+        }
+      ]
     }
   ]
 }

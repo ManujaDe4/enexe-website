@@ -1,3 +1,37 @@
-# Redirects from old enexepl.com addresses to the new pages (Cloudflare Pages format).
+# Redirects from old enexepl.com addresses (WordPress) to the new pages.
 # One rule per line:   /old-path   /new-path/   301
-# To be confirmed: the list of old URLs that still get visits or links.
+/index.php /  301
+/index.php/about-us /about/ 301
+/index.php/about-us/* /about/ 301
+/index.php/our-offerings /offerings/ 301
+/index.php/our-offerings/* /offerings/ 301
+/index.php/contact-us /contact/ 301
+/index.php/contact-us/* /contact/ 301
+/index.php/it-infrastructure-management-service /offerings/infrastructure-management/ 301
+/index.php/it-infrastructure-management-service/* /offerings/infrastructure-management/ 301
+/index.php/it-infrastructure-migrations /offerings/infrastructure-migrations/ 301
+/index.php/it-infrastructure-migrations/* /offerings/infrastructure-migrations/ 301
+/index.php/it-staffing-service /offerings/it-staffing/ 301
+/index.php/it-staffing-service/* /offerings/it-staffing/ 301
+/index.php/it-equipment-rental-service /offerings/equipment-rental/ 301
+/index.php/it-equipment-rental-service/* /offerings/equipment-rental/ 301
+/index.php/2025/11/18/it-infrastructure-management-service /offerings/infrastructure-management/ 301
+/index.php/2025/11/18/it-infrastructure-management-service/* /offerings/infrastructure-management/ 301
+/index.php/2025/11/18/it-infrastructure-migrations /offerings/infrastructure-migrations/ 301
+/index.php/2025/11/18/it-infrastructure-migrations/* /offerings/infrastructure-migrations/ 301
+/index.php/2025/11/18/it-staffing-service /offerings/it-staffing/ 301
+/index.php/2025/11/18/it-staffing-service/* /offerings/it-staffing/ 301
+/index.php/2025/12/18/it-equipment-rental-service /offerings/equipment-rental/ 301
+/index.php/2025/12/18/it-equipment-rental-service/* /offerings/equipment-rental/ 301
+/index.php/category/services /offerings/ 301
+/index.php/category/services/* /offerings/ 301
+/about-us /about/ 301
+/about-us/* /about/ 301
+/our-offerings /offerings/ 301
+/our-offerings/* /offerings/ 301
+/contact-us /contact/ 301
+/contact-us/* /contact/ 301
+/wp-content/uploads/2026/01/Environmental-Policy-ENEXE-PRIVATE-LIMITED.pdf /about/policies/#environmental 301
+/wp-content/uploads/2026/01/Corporate-Social-Responsibility-Policy_ENEXE.pdf /about/policies/#csr 301
+/careers /about/careers/ 301
+/careers/* /about/careers/ 301

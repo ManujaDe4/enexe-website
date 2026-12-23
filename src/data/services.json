@@ -1,0 +1,44 @@
+[
+ {
+  "id": "management",
+  "name": "Infrastructure Management",
+  "path": "/offerings/infrastructure-management/",
+  "art": "svc-management.svg",
+  "text": "Third-party maintenance and post-warranty support for servers, storage, networking and end devices."
+ },
+ {
+  "id": "migrations",
+  "name": "Infrastructure Migrations",
+  "path": "/offerings/infrastructure-migrations/",
+  "art": "svc-migrations.svg",
+  "text": "Move data, workloads and applications to the cloud or new infrastructure with minimal or zero downtime."
+ },
+ {
+  "id": "staffing",
+  "name": "IT Staffing",
+  "path": "/offerings/it-staffing/",
+  "art": "svc-staffing.svg",
+  "text": "Skilled technical professionals for new projects and specialised roles, selected through a three-stage process."
+ },
+ {
+  "id": "rental",
+  "name": "Equipment Rental",
+  "path": "/offerings/equipment-rental/",
+  "art": "svc-rental.svg",
+  "text": "Rent IT hardware to keep current systems running while you plan and fund a full data-centre build."
+ },
+ {
+  "id": "devices",
+  "name": "End Devices & Helpdesk",
+  "path": "/offerings/end-device-management/",
+  "art": "svc-devices.svg",
+  "text": "Island-wide care for laptops, desktops, printers and UPS systems, with a managed IT helpdesk."
+ },
+ {
+  "id": "security",
+  "name": "Cyber & Network Security",
+  "path": "/offerings/cyber-security/",
+  "art": "svc-security.svg",
+  "text": "Security architecture, vulnerability assessments, audits and a clear roadmap."
+ }
+]

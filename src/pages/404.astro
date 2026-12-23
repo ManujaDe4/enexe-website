@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import { button } from '../lib/blocks.js';
+const links = button('solid', '/', 'Go to the home page') + button('light', '/contact/', 'Contact us');
 ---
 <Base page="404" title="Page not found" description="The page you were looking for could not be found." noindex={true}>
-<section class="hero sub imgbg" style="--bg:url(/img/bg-network.jpg)" data-sec><div class="copy"><p class="crumb"><a href="/">Home</a> / Page not found</p><h1>Page not <em>found</em></h1><p>The page may have moved. Try the menu, search, or one of these links.</p><div class="btns"><a class="hx" href="/">Go to the home page</a><a class="hx o" href="/contact/">Contact us</a></div></div><div class="art"></div></section>
+<section class="hero sub imgbg" style="--bg:url(/img/bg-network.webp)" data-sec><div class="copy"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Page not found</nav><h1>Page not <em>found</em></h1><p>The page may have moved. Try the menu, search, or one of these links.</p><div class="btns" set:html={links} /></div><div class="art"></div></section>
 </Base>

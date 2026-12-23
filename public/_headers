@@ -19,3 +19,7 @@
 
 /js/*
   Cache-Control: public, max-age=86400, must-revalidate
+
+# Keep the workers.dev copy out of search results. Only www.enexepl.com should be listed.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex

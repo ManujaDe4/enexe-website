@@ -4,13 +4,14 @@ const { path } = Astro.props;
 const items = [
   { label: 'Home', href: '/' },
   { label: 'About us', id: 'about', links: [
-    ['About Enexe', '/about/'], ['People & workplace', '/about/people/'], ['Island-wide coverage', '/about/coverage/'],
+    ['About Enexe', '/about/'], ['People & workplace', '/about/people/'], ['Careers', '/about/careers/'], ['Island-wide coverage', '/about/coverage/'],
     ['Clients & partners', '/about/clients/'], ['Global alliance', '/about/alliance/'], ['Policies', '/about/policies/'] ] },
   { label: 'Our offerings', id: 'offerings', links: [
     ['All offerings', '/offerings/'], ['Infrastructure management', '/offerings/infrastructure-management/'],
     ['Infrastructure migrations', '/offerings/infrastructure-migrations/'], ['IT staffing', '/offerings/it-staffing/'],
-    ['Equipment rental', '/offerings/equipment-rental/'] ] },
-  { label: 'Support', href: '/support/' },
+    ['Equipment rental', '/offerings/equipment-rental/'],
+    ['End devices & helpdesk', '/offerings/end-device-management/'], ['Cyber & network security', '/offerings/cyber-security/'] ] },
+  { label: 'Support', id: 'support', links: [['Client support', '/support/'], ['FAQ', '/faq/']] },
   { label: 'Contact us', href: '/contact/' },
 ];
 const cur = (h) => (h === path ? 'page' : undefined);

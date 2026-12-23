@@ -1,19 +1,18 @@
 ---
 import { asset } from '../lib/asset.js';
-import pages from '../data/pages.json';
+import { schema } from '../lib/schema.js';
+import { render } from '../lib/blocks.js';
 import MobileMenu from '../components/MobileMenu.astro';
 const parts = import.meta.glob('../partials/*.html', { query: '?raw', import: 'default', eager: true });
 const part = (n) => parts[`../partials/${n}.html`] ?? '';
 const { page, title, description, noindex = false } = Astro.props;
-const GROUP = { management: 'offerings', migrations: 'offerings', staffing: 'offerings', rental: 'offerings',
-  workplace: 'about', policies: 'about', coverage: 'about', clients: 'about', alliance: 'about' };
+const GROUP = { management: 'offerings', migrations: 'offerings', staffing: 'offerings', rental: 'offerings', devices: 'offerings', security: 'offerings', faq: 'support',
+  workplace: 'about', careers: 'about', policies: 'about', coverage: 'about', clients: 'about', alliance: 'about' };
 const active = GROUP[page] ?? page;
-const header = part('header').replace(`data-nav="${active}"`, `class="on" aria-current="page" data-nav="${active}"`);
-const fullTitle = page === 'home' ? 'Enexe | IT infrastructure management, migrations, staffing and rental in Sri Lanka' : `${title} | Enexe`;
+const header = part('header').replace(`data-nav="${active}"`, `class="on"${active === page ? ' aria-current="page"' : ''} data-nav="${active}"`);
+const fullTitle = page === 'home' ? 'Enexe | IT infrastructure services in Sri Lanka since 2001' : `${title} | Enexe`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const org = { '@context': 'https://schema.org', '@type': 'Organization', name: 'ENEXE (Private) Limited', url: 'https://www.enexepl.com/',
-  logo: 'https://www.enexepl.com/img/logo.svg', foundingDate: '2001', email: 'info@enexepl.com',
-  address: { '@type': 'PostalAddress', streetAddress: 'No. 37/1/1, Kirulapone Avenue', addressLocality: 'Colombo 05', addressCountry: 'LK' } };
+const ld = noindex ? '' : schema(page, Astro.url.pathname);
 ---
 <!doctype html>
 <html lang="en">
@@ -29,16 +28,17 @@ const org = { '@context': 'https://schema.org', '@type': 'Organization', name: '
 <meta property="og:title" content={fullTitle}>
 {description && <meta property="og:description" content={description}>}
 <meta property="og:url" content={canonical}>
-<meta property="og:image" content="https://www.enexepl.com/img/og-image.png">
+<meta property="og:image" content="https://www.enexepl.com/img/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Enexe: keeping critical IT infrastructure running since 2001">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1F2155">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-32x32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@200;300;500&family=DM+Sans:opsz,wght@9..40,300..600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300..600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href={asset('/css/site.css')}><link rel="stylesheet" href={asset('/css/hero.css')}><link rel="stylesheet" href={asset('/css/clients.css')}><link rel="stylesheet" href={asset('/css/typo.css')}><link rel="stylesheet" href={asset('/css/prod.css')}>
-{page === 'home' && <script type="application/ld+json" set:html={JSON.stringify(org)} />}
+{ld && <script type="application/ld+json" is:inline set:html={ld} />}
+<noscript><style is:inline>.rv{opacity:1;transform:none}</style></noscript>
 </head>
 <body data-page={page}>
 <a class="skip" href="#main">Skip to content</a>
@@ -46,8 +46,8 @@ const org = { '@context': 'https://schema.org', '@type': 'Organization', name: '
 <MobileMenu path={Astro.url.pathname} />
 <Fragment set:html={part('social')} />
 <nav class="rail" id="rail" aria-label="Sections"><div class="bar"></div><div class="fill" id="fill"></div></nav>
-<main class="view on" id="main" data-view={page} data-title={title}><slot /></main>
-<Fragment set:html={part('footer')} />
+<main class="view on" id="main" tabindex="-1" data-view={page} data-title={title}><slot /></main>
+<Fragment set:html={render(part('footer'))} />
 <Fragment set:html={part('search')} />
 <script is:inline src={asset('/js/site.js')} defer></script>
 </body>

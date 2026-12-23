@@ -3,84 +3,108 @@
   "key": "home",
   "path": "/",
   "title": "Home",
-  "description": "Trusted by Sri Lanka's leading banks, telecoms, government and enterprises"
+  "description": "IT infrastructure maintenance, migrations, staffing and equipment rental for banks, telecoms, government and enterprises across Sri Lanka since 2001."
  },
  {
   "key": "about",
   "path": "/about/",
   "title": "About us",
-  "description": "Established in 2001, Enexe (Pvt) Ltd has earned a reputation for engineering excellence and reliable delivery."
+  "description": "Enexe has kept enterprise IT infrastructure running since 2001. Read our story, our vision and mission, and the milestones along the way."
  },
  {
   "key": "offerings",
   "path": "/offerings/",
   "title": "Our offerings",
-  "description": "Four services, one accountable partner: from keeping your hardware running to moving it to the cloud and staffing your projects."
+  "description": "One accountable partner for infrastructure maintenance, cloud migrations, IT staffing, equipment rental, end devices, helpdesk and cyber security."
  },
  {
   "key": "management",
   "path": "/offerings/infrastructure-management/",
   "title": "IT Infrastructure Management Service",
-  "description": "Third-party maintenance and post-warranty support for servers, storage, networking and end devices."
+  "description": "Third-party maintenance and post-warranty support for servers, storage and networking in Sri Lanka, with customised SLAs and certified engineers."
  },
  {
   "key": "migrations",
   "path": "/offerings/infrastructure-migrations/",
   "title": "IT Infrastructure Migrations",
-  "description": "Move data, workloads and applications to the cloud or new infrastructure with minimal or zero downtime."
+  "description": "Move data, workloads and applications to the cloud or new infrastructure, tested in parallel first, with minimal or zero downtime."
  },
  {
   "key": "staffing",
   "path": "/offerings/it-staffing/",
   "title": "IT Staffing Service",
-  "description": "Skilled technical professionals for new projects and specialised roles, selected through a three-stage process."
+  "description": "Skilled IT professionals for projects and specialised roles, selected through a three-stage process. You make the final choice."
  },
  {
   "key": "rental",
   "path": "/offerings/equipment-rental/",
   "title": "IT Equipment Rental Service",
-  "description": "Rent IT hardware to keep current systems running while you plan and fund a full data-centre build."
+  "description": "Rent servers, storage and networking hardware to keep current systems running while you plan and fund a full data-centre build."
+ },
+ {
+  "key": "devices",
+  "path": "/offerings/end-device-management/",
+  "title": "End Devices & Helpdesk",
+  "description": "Island-wide maintenance for laptops, desktops, printers and UPS systems, a managed IT helpdesk and NOC, and device lifecycle management."
+ },
+ {
+  "key": "security",
+  "path": "/offerings/cyber-security/",
+  "title": "Cyber & Network Security",
+  "description": "Security architecture and zero-trust design, vulnerability assessments, penetration testing, compliance audits and a cybersecurity roadmap."
  },
  {
   "key": "workplace",
   "path": "/about/people/",
   "title": "People & workplace",
-  "description": "We foster a collaborative and inclusive workplace where every team member is valued and supported."
+  "description": "Meet the certified engineers, cloud architects and field specialists behind Enexe, and see what it is like to work here."
+ },
+ {
+  "key": "careers",
+  "path": "/about/careers/",
+  "title": "Careers",
+  "description": "Join the engineers who keep banks, telecoms and government systems running across Sri Lanka. See our teams and how to apply."
  },
  {
   "key": "contact",
   "path": "/contact/",
   "title": "Contact us",
-  "description": "Fill in the form to start a conversation. Our team will get back to you."
+  "description": "Contact Enexe in Colombo 05 or Maharagama. Send a message, call +94 11 548 4648 or email info@enexepl.com, and find us on the map."
  },
  {
   "key": "support",
   "path": "/support/",
   "title": "Client support",
-  "description": "Existing clients can log a support request here. Our certified engineers respond according to your SLA."
+  "description": "Existing Enexe clients can log a support request here. You get a ticket number, and certified engineers respond according to your SLA."
+ },
+ {
+  "key": "faq",
+  "path": "/faq/",
+  "title": "FAQ",
+  "description": "Answers to common questions about Enexe: maintenance, service levels, spare parts, migrations, staffing, equipment rental and support."
  },
  {
   "key": "policies",
   "path": "/about/policies/",
   "title": "Policies",
-  "description": "How Enexe manages its environmental impact and its responsibility to the community."
+  "description": "How Enexe manages its environmental impact and its responsibility to the community: our environmental and CSR policies."
  },
  {
   "key": "coverage",
   "path": "/about/coverage/",
   "title": "Island-wide coverage",
-  "description": "5 regional service hubs and 23 island-wide service locations keep certified engineers and spare parts close to every client site."
+  "description": "Five regional service hubs and service locations across Sri Lanka keep Enexe engineers and spare parts close to every client site."
  },
  {
   "key": "clients",
   "path": "/about/clients/",
   "title": "Clients & partners",
-  "description": "Leading banks, telecom operators, government institutions and enterprises trust Enexe with mission-critical infrastructure."
+  "description": "Leading banks, telecom operators, government institutions and enterprises in Sri Lanka trust Enexe with mission-critical infrastructure."
  },
  {
   "key": "alliance",
   "path": "/about/alliance/",
   "title": "Global alliance",
-  "description": "As exclusive MVSS Australia alliance partner, Enexe delivers multi-vendor support at up to 70% lower cost than OEM contracts, including hardware beyond end-of"
+  "description": "As the exclusive MVSS Australia partner for Sri Lanka and the Maldives, Enexe delivers multi-vendor support at up to 70% lower cost than OEM contracts."
  }
 ]
